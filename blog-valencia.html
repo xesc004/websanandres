@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Valencia: el origen de San Andrés — Ginebra artesanal valenciana">
+  <title>Valencia: el origen de San Andrés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #183056; --primary-c: #30476e; --on-primary: #fff;
+      --surface: #fbf5e9; --surface-low: #f6f3ee; --surface-mid: #f0ede8;
+      --surface-highest: #e5e2dd; --on-surface: #1c1c19; --on-surface-v: #46463f;
+      --outline: #c8c5bd;
+      --serif: 'Noto Serif', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
+      --shadow: 0px 20px 40px rgba(28,28,25,0.06);
+      --grad: linear-gradient(135deg, #183056, #30476e);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--surface); color: var(--on-surface); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 72px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; background: rgba(252,249,244,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 90px; width: auto; display: block; }
+    .nav-logo span { font-weight: 300; }
+    .nav-back { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--on-surface-v); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 300ms; }
+    .nav-back::before { content: '←'; transition: transform 300ms; }
+    .nav-back:hover { color: var(--primary); }
+    .nav-back:hover::before { transform: translateX(-4px); }
+
+    /* HERO — full bleed with parallax feel */
+    .article-hero {
+      height: 90vh;
+      min-height: 560px;
+      margin-top: 72px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .article-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 110%;
+      top: -5%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .article-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(24,48,86,0.82) 0%, rgba(24,48,86,0.45) 55%, transparent 100%);
+    }
+    .article-hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 10%;
+      max-width: 680px;
+    }
+    .article-category { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 1.5rem; }
+    .article-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; color: #fff; margin-bottom: 1.25rem; }
+    .article-subtitle { font-family: var(--serif); font-size: 1.15rem; font-weight: 300; color: rgba(255,255,255,0.72); line-height: 1.5; margin-bottom: 1.5rem; font-style: italic; }
+    .article-meta { font-size: 0.8rem; color: rgba(255,255,255,0.42); letter-spacing: 0.06em; }
+
+    /* ARTICLE */
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 5rem 6%; }
+    .article-lead { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.7; color: var(--on-surface-v); margin-bottom: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(200,197,189,0.35); }
+    .article-body h2 { font-family: var(--serif); font-size: 1.625rem; font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; color: var(--on-surface); margin: 3rem 0 1.25rem; }
+    .article-body h2 em { font-style: italic; color: var(--primary); }
+    .article-body p { font-size: 1.0625rem; line-height: 1.82; color: var(--on-surface-v); margin-bottom: 1.5rem; }
+    .article-body strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Pull quote */
+    .pull-quote { margin: 3rem 0; padding: 2rem 2.5rem; background: var(--surface-low); border-left: 3px solid var(--primary); border-radius: 0 4px 4px 0; }
+    .pull-quote p { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; line-height: 1.6; color: var(--primary); font-style: italic; margin: 0; }
+
+    /* Image full-width in article */
+    .article-image { margin: 3rem -6%; }
+    .article-image img { width: 100%; max-height: 480px; object-fit: cover; }
+    .article-image figcaption { font-size: 0.78rem; color: var(--on-surface-v); letter-spacing: 0.04em; margin-top: 0.75rem; text-align: center; padding: 0 6%; }
+
+    /* Facts */
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2.5rem 0;
+    }
+    .fact-card { background: var(--surface-low); border-radius: 6px; padding: 1.5rem; text-align: center; }
+    .fact-num { font-family: var(--serif); font-size: 1.75rem; font-weight: 300; color: var(--primary); letter-spacing: -0.02em; line-height: 1.1; }
+    .fact-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-surface-v); margin-top: 0.35rem; }
+
+    /* CTA */
+    .article-cta {
+      background: var(--grad);
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .article-cta-text { color: white; }
+    .article-cta-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .article-cta-sub { font-size: 0.875rem; opacity: 0.65; }
+    .btn { display: inline-block; font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; border: none; cursor: pointer; border-radius: 0.25rem; transition: opacity 300ms, transform 300ms; }
+    .btn-light { background: rgba(255,255,255,0.15); color: white; padding: 0.75rem 1.75rem; border: 1.5px solid rgba(255,255,255,0.3); white-space: nowrap; flex-shrink: 0; }
+    .btn-light:hover { background: rgba(255,255,255,0.22); }
+
+    /* Related */
+    .related { background: var(--surface-low); padding: 4.5rem 6%; }
+    .related-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--on-surface); margin-bottom: 2rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 760px; margin: 0 auto; }
+    .rel-card { background: var(--surface); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: block; transition: transform 350ms, box-shadow 350ms; }
+    .rel-card:hover { transform: translateY(-4px); box-shadow: 0px 30px 60px rgba(28,28,25,0.1); }
+    .rel-card-img { height: 170px; overflow: hidden; }
+    .rel-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms; }
+    .rel-card:hover .rel-card-img img { transform: scale(1.04); }
+    .rel-card-body { padding: 1.25rem; }
+    .rel-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-surface-v); margin-bottom: 0.4rem; }
+    .rel-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; line-height: 1.3; color: var(--on-surface); }
+
+    .footer-mini { background: var(--primary); padding: 2rem 6%; display: flex; justify-content: space-between; align-items: center; }
+    .footer-mini-logo { font-family: var(--serif); font-size: 1.1rem; color: white; opacity: 0.8; text-decoration: none; }
+    .footer-mini-copy { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    @media (max-width: 700px) {
+      .facts-row { grid-template-columns: 1fr 1fr; }
+      .article-cta { flex-direction: column; text-align: center; }
+      .article-image { margin: 3rem 0; }
+      .related-grid { grid-template-columns: 1fr; }
+      .footer-mini { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><img src="San_andres_logo_azul_sin_fondo.webp" alt="Ginebra San Andrés"></a>
+  <a href="index.html#blog" class="nav-back">Volver al blog</a>
+</nav>
+
+<header class="article-hero">
+  <img class="article-hero-img" src="ValenciaCiutatVella.avif" alt="Ciudad Vieja de Valencia — Ciutat Vella">
+  <div class="article-hero-overlay"></div>
+  <div class="article-hero-content">
+    <span class="article-category">Origen</span>
+    <h1 class="article-title">Valencia:<br>el origen de<br>San Andrés</h1>
+    <p class="article-subtitle">La historia de una ciudad que siempre ha sabido aprovechar el sol</p>
+    <p class="article-meta">Febrero 2025 &nbsp;·&nbsp; Lectura: 7 min</p>
+  </div>
+</header>
+
+<article>
+  <div class="article-wrap">
+    <p class="article-lead">San Andrés no podría haber nacido en otro lugar. Valencia es una ciudad con una identidad gastronómica tan arraigada que resultaba imposible crear una ginebra sin que esa identidad lo impregnara todo. Este es el relato de cómo una ciudad se convirtió en una receta.</p>
+
+    <div class="article-body">
+      <h2>Una ciudad que <em>sabe a algo</em></h2>
+      <p>Hay ciudades que tienen fama cultural, otras que tienen fama histórica. Valencia tiene algo diferente: tiene fama de saber a algo. La paella, el agua de Valencia, las naranjas, los buñuelos de calabaza en Fallas... cada tradición gastronómica valenciana es una afirmación de que esta tierra tiene un sabor propio, reconocible, que no se confunde con ningún otro.</p>
+      <p>Cuando nos planteamos crear San Andrés, la primera pregunta que nos hicimos fue: ¿qué debería saber una ginebra valenciana? La respuesta fue inmediata: a naranjas. No a cualquier naranja, sino a las de aquí, cultivadas bajo el sol mediterráneo que baña la Comunitat Valenciana durante más de 300 días al año.</p>
+
+      <div class="pull-quote">
+        <p>"Valencia no es solo el lugar donde hacemos San Andrés. Es el motivo por el que la hacemos."</p>
+      </div>
+
+      <h2>La <em>huerta</em> como despensa</h2>
+      <p>La huerta valenciana es uno de los paisajes agrícolas más ricos de Europa. Reconocida por la UNESCO como Patrimonio Cultural Inmaterial, el sistema de regadío valenciano lleva funcionando más de mil años, convirtiendo tierras que deberían ser áridas en un vergel de cítricos, arroces y hortalizas.</p>
+      <p>Es en esta huerta donde encontramos a nuestros productores de naranjas y mandarinas. Familias que llevan generaciones cultivando sus campos con un conocimiento del terreno que no se aprende en ningún sitio: se hereda. La calidad de los cítricos que llegan a nuestra destilería es el resultado directo de ese conocimiento acumulado.</p>
+
+      <div class="facts-row">
+        <div class="fact-card">
+          <div class="fact-num">+300</div>
+          <div class="fact-label">Días de sol al año</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">1.000</div>
+          <div class="fact-label">Años de huerta irrigada</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">KM·0</div>
+          <div class="fact-label">Procedencia botánicos</div>
+        </div>
+      </div>
+
+      <h2>La <em>Ciutat Vella</em> como inspiración</h2>
+      <p>El nombre San Andrés viene del barrio de la Ciutat Vella, el casco histórico de Valencia. Un barrio que ha sabido reinventarse sin perder su carácter: calles estrechas con terrazas que se llenan de gente al atardecer, mercados con sombras de palmeras, y una mezcla de historia medieval y vida contemporánea que pocas ciudades europeas pueden presumir.</p>
+      <p>Ese barrio tiene el mismo equilibrio que buscamos en nuestra ginebra: profundidad histórica con frescura contemporánea. Respeto por la tradición con apertura a nuevas formas de disfrutarla. San Andrés, la ginebra, es en cierta manera una destilación de esa actitud vital.</p>
+
+      <figure class="article-image">
+        <img src="muchasBotellas.webp" alt="Botellas Ginebra San Andrés">
+        <figcaption>Cada botella de San Andrés lleva impresa la esencia de Valencia.</figcaption>
+      </figure>
+
+      <h2>Por qué la <em>bandera española</em></h2>
+      <p>Cada botella de San Andrés lleva una bandera española aplicada a mano. No es un gesto comercial ni una estrategia de marketing: es una declaración de identidad. Somos una ginebra española, hecha por españoles, con ingredientes españoles, para ser disfrutada en compañía de buenos españoles y de quien quiera serlo por un rato.</p>
+      <p>La frase que define San Andrés es tan simple que podría parecer naïve, pero creemos que resume todo lo que somos: <strong>"Una ginebra de buenos españoles, para mejores españoles."</strong> No hay ironía en ello. Hay orgullo, afecto y una invitación genuina a compartir algo bueno.</p>
+
+      <h2>El futuro de <em>San Andrés</em></h2>
+      <p>San Andrés no es un proyecto terminado. Es el comienzo de algo. Seguimos investigando nuevas combinaciones de botánicos valencianos, nuevas formas de expresar el Mediterráneo en una copa. Valencia tiene tanto que ofrecer aromáticamente que podríamos pasarnos décadas explorando sus posibilidades.</p>
+      <p>Pero lo más importante es que seguiremos siendo lo que somos: una ginebra artesanal, honesta, con raíces profundas en esta tierra y con la voluntad de compartirla con el mayor número de personas posible. La ginebra que nos gustaría encontrarnos en el bar del barrio cuando llega el viernes.</p>
+
+      <div class="article-cta">
+        <div class="article-cta-text">
+          <div class="article-cta-title">Prueba San Andrés</div>
+          <div class="article-cta-sub">700ml · 38.5% Vol · €24,95</div>
+        </div>
+        <a href="https://ginebrasanandres.com/products/ginebra-san-andres?variant=57147468906870" target="_blank" rel="noopener" class="btn btn-light">Comprar ahora</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="related">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="related-title">También te puede interesar</div>
+    <div class="related-grid">
+      <a class="rel-card" href="blog-botanicos.html">
+        <div class="rel-card-img"><img src="campoDeNaranjas1.jpeg" alt="Botánicos del Mediterráneo" loading="lazy"></div>
+        <div class="rel-card-body">
+          <div class="rel-tag">Destilación</div>
+          <div class="rel-title">Los botánicos del Mediterráneo</div>
+        </div>
+      </a>
+      <a class="rel-card" href="blog-gintonic.html">
+        <div class="rel-card-img"><img src="gintonicCopa.jpg" alt="Gin Tonic perfecto" loading="lazy"></div>
+        <div class="rel-card-body">
+          <div class="rel-tag">Cócteles</div>
+          <div class="rel-title">Cómo preparar el gin tonic perfecto</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-mini">
+  <a href="index.html" class="footer-mini-logo">Ginebra San Andrés</a>
+  <span class="footer-mini-copy">© 2025 San Andrés · Valencia, España</span>
+</footer>
+
+</body>
+</html>

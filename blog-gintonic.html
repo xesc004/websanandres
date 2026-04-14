@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cómo preparar el gin tonic perfecto con Ginebra San Andrés">
+  <title>Cómo preparar el gin tonic perfecto — San Andrés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #183056; --primary-c: #30476e; --on-primary: #fff;
+      --surface: #fbf5e9; --surface-low: #f6f3ee; --surface-mid: #f0ede8;
+      --surface-highest: #e5e2dd; --on-surface: #1c1c19; --on-surface-v: #46463f;
+      --outline: #c8c5bd;
+      --serif: 'Noto Serif', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
+      --shadow: 0px 20px 40px rgba(28,28,25,0.06);
+      --grad: linear-gradient(135deg, #183056, #30476e);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--surface); color: var(--on-surface); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 72px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; background: rgba(252,249,244,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 90px; width: auto; display: block; }
+    .nav-logo span { font-weight: 300; }
+    .nav-back { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--on-surface-v); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 300ms; }
+    .nav-back::before { content: '←'; transition: transform 300ms; }
+    .nav-back:hover { color: var(--primary); }
+    .nav-back:hover::before { transform: translateX(-4px); }
+
+    /* HERO — split layout for this recipe article */
+    .article-hero {
+      margin-top: 72px;
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .article-hero-img-side { position: relative; overflow: hidden; min-height: 500px; }
+    .article-hero-img-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .article-hero-text-side {
+      background: var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 8% 5rem 7%;
+    }
+    .article-category {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+    .article-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+    .article-meta { font-size: 0.8rem; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; }
+
+    /* ARTICLE */
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 5rem 6%; }
+    .article-lead { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.7; color: var(--on-surface-v); margin-bottom: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(200,197,189,0.35); }
+    .article-body h2 { font-family: var(--serif); font-size: 1.625rem; font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; color: var(--on-surface); margin: 3rem 0 1.25rem; }
+    .article-body h2 em { font-style: italic; color: var(--primary); }
+    .article-body p { font-size: 1.0625rem; line-height: 1.82; color: var(--on-surface-v); margin-bottom: 1.5rem; }
+    .article-body strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Pull quote */
+    .pull-quote { margin: 3rem 0; padding: 2rem 2.5rem; background: var(--surface-low); border-left: 3px solid var(--primary); border-radius: 0 4px 4px 0; }
+    .pull-quote p { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; line-height: 1.6; color: var(--primary); font-style: italic; margin: 0; }
+
+    /* Steps */
+    .steps { counter-reset: step; margin: 2.5rem 0; }
+    .step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(200,197,189,0.25);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      counter-increment: step;
+      width: 48px;
+      height: 48px;
+      background: var(--grad);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: white;
+      flex-shrink: 0;
+    }
+    .step-content {}
+    .step-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--on-surface); margin-bottom: 0.4rem; }
+    .step-text { font-size: 0.9375rem; line-height: 1.7; color: var(--on-surface-v); }
+
+    /* Ingredients card */
+    .ingredients-card {
+      background: var(--surface-low);
+      border-radius: 8px;
+      padding: 2rem 2.25rem;
+      margin: 2.5rem 0;
+    }
+    .ingredients-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(200,197,189,0.35);
+    }
+    .ingredient-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(200,197,189,0.2);
+    }
+    .ingredient-row:last-child { border-bottom: none; }
+    .ingredient-name { font-size: 0.9375rem; color: var(--on-surface); font-weight: 500; }
+    .ingredient-qty { font-family: var(--serif); font-size: 0.875rem; color: var(--primary); font-weight: 400; }
+
+    /* Tips */
+    .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+    .tip-card { background: var(--surface-low); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .tip-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .tip-title { font-weight: 600; font-size: 0.875rem; color: var(--on-surface); margin-bottom: 0.3rem; }
+    .tip-text { font-size: 0.8125rem; line-height: 1.6; color: var(--on-surface-v); }
+
+    /* Related */
+    .related { background: var(--surface-low); padding: 4.5rem 6%; }
+    .related-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--on-surface); margin-bottom: 2rem; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 760px; margin: 0 auto; }
+    .rel-card { background: var(--surface); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: block; transition: transform 350ms, box-shadow 350ms; }
+    .rel-card:hover { transform: translateY(-4px); box-shadow: 0px 30px 60px rgba(28,28,25,0.1); }
+    .rel-card-img { height: 170px; overflow: hidden; }
+    .rel-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms; }
+    .rel-card:hover .rel-card-img img { transform: scale(1.04); }
+    .rel-card-body { padding: 1.25rem; }
+    .rel-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-surface-v); margin-bottom: 0.4rem; }
+    .rel-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; line-height: 1.3; color: var(--on-surface); }
+
+    .footer-mini { background: var(--primary); padding: 2rem 6%; display: flex; justify-content: space-between; align-items: center; }
+    .footer-mini-logo { font-family: var(--serif); font-size: 1.1rem; color: white; opacity: 0.8; text-decoration: none; }
+    .footer-mini-copy { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    @media (max-width: 900px) {
+      .article-hero { grid-template-columns: 1fr; }
+      .article-hero-img-side { min-height: 360px; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .footer-mini { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><img src="San_andres_logo_azul_sin_fondo.webp" alt="Ginebra San Andrés"></a>
+  <a href="index.html#blog" class="nav-back">Volver al blog</a>
+</nav>
+
+<header class="article-hero">
+  <div class="article-hero-img-side">
+    <img src="gintonicCopa.jpg" alt="Copa de Gin Tonic San Andrés">
+  </div>
+  <div class="article-hero-text-side">
+    <span class="article-category">Cócteles</span>
+    <h1 class="article-title">Cómo preparar el gin tonic perfecto</h1>
+    <p class="article-meta">Marzo 2025 &nbsp;·&nbsp; Lectura: 6 min</p>
+  </div>
+</header>
+
+<article>
+  <div class="article-wrap">
+    <p class="article-lead">Un buen gin tonic no se hace solo con buena ginebra. Es el resultado de temperatura, proporción, copa, hielo y guarnición trabajando en armonía. Aquí te contamos cómo hacer que San Andrés brille en tu copa.</p>
+
+    <div class="article-body">
+
+      <div class="ingredients-card">
+        <div class="ingredients-title">Ingredientes para una copa</div>
+        <div class="ingredient-row"><span class="ingredient-name">Ginebra San Andrés</span><span class="ingredient-qty">50 ml</span></div>
+        <div class="ingredient-row"><span class="ingredient-name">Tónica premium (Fever-Tree Mediterranean / Thomas Henry)</span><span class="ingredient-qty">150–180 ml</span></div>
+        <div class="ingredient-row"><span class="ingredient-name">Hielo en bloque o esférico</span><span class="ingredient-qty">3–4 unidades grandes</span></div>
+        <div class="ingredient-row"><span class="ingredient-name">Piel de naranja valenciana</span><span class="ingredient-qty">1 tira</span></div>
+        <div class="ingredient-row"><span class="ingredient-name">Rodaja de naranja o mandarina</span><span class="ingredient-qty">1 rodaja</span></div>
+        <div class="ingredient-row"><span class="ingredient-name">Ramita de tomillo fresco (opcional)</span><span class="ingredient-qty">1 rama</span></div>
+      </div>
+
+      <h2>El <em>arte</em> en los detalles</h2>
+      <p>Un gin tonic es una bebida aparentemente sencilla, pero en esa sencillez se esconde todo el riesgo. Cada elemento influye en el resultado final: la copa equivocada diluye los aromas, el hielo incorrecto aguachirla la copa, y la tónica equivocada puede apagar todo lo que la ginebra tiene que decir.</p>
+
+      <div class="pull-quote">
+        <p>"El gin tonic perfecto es un acto de respeto hacia los botánicos. No lo compliques más de lo necesario: deja que la ginebra hable."</p>
+      </div>
+
+      <h2>Paso a paso: <em>la receta</em></h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Enfría la copa</div>
+            <div class="step-text">Introduce la copa de balón en el congelador al menos 10 minutos antes. Una copa fría mantiene la temperatura más tiempo y reduce la condensación que diluye la bebida. Si no tienes tiempo, llénala de hielo con agua fría y vacíala justo antes de preparar.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">El hielo, primero y bien</div>
+            <div class="step-text">Añade 3 o 4 cubitos grandes o una esfera de hielo. El hielo en bloque se derrite mucho más lentamente que el hielo picado, manteniendo la dilución bajo control. Usa siempre hielo limpio: el hielo con mal olor arruina cualquier copa.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">La ginebra sobre el hielo</div>
+            <div class="step-text">Vierte 50 ml de San Andrés directamente sobre el hielo. Al caer sobre el hielo, la ginebra se enfría instantáneamente sin diluirse en exceso. Notarás cómo el aroma de los cítricos valenciano asciende inmediatamente.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">La tónica: con criterio y con cuidado</div>
+            <div class="step-text">Vierte la tónica muy fría sobre el dorso de una cuchara larga para que caiga suavemente sobre la ginebra sin perder el gas. Jamás remuevas enérgicamente. La proporción ideal es 1:3 (una parte de ginebra por tres de tónica). Para San Andrés, recomendamos una tónica de perfil mediterráneo para que no compita con los cítricos.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">La guarnición: el toque final</div>
+            <div class="step-text">Exprime la piel de naranja sobre la copa para liberar los aceites esenciales, luego pásala por el borde y deposítala en la copa. Añade una rodaja de naranja o mandarina. Si quieres una nota herbal, una ramita de tomillo fresco complementa perfectamente los cítricos sin taparlo.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Los cuatro <em>errores</em> más comunes</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🧊</div>
+          <div class="tip-title">Hielo insuficiente</div>
+          <div class="tip-text">Poca cantidad de hielo se derrite antes, diluyendo la bebida. Mejor abundante y de calidad.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🫧</div>
+          <div class="tip-title">Remover con fuerza</div>
+          <div class="tip-text">Agitar el gin tonic destroza el gas de la tónica. Una mezcla suave con cuchara es suficiente.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🍶</div>
+          <div class="tip-title">Tónica templada</div>
+          <div class="tip-text">La tónica debe estar fría del frigorífico. Nunca a temperatura ambiente ni recalentada.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🍋</div>
+          <div class="tip-title">Guarnición inadecuada</div>
+          <div class="tip-text">Con San Andrés, el limón estándar puede competir con los cítricos propios. Naranja o mandarina siempre.</div>
+        </div>
+      </div>
+
+      <h2>La copa <em>correcta</em></h2>
+      <p>La copa de balón (también llamada copa de gin o copa globo) no es una moda: es funcional. Su forma amplia concentra los aromas hacia la nariz cuando acercas la copa. Una copa de tubo o de highball dispersa los aromas y pierde mucha expresión olfativa.</p>
+      <p>La copa debe ser grande: al menos 60 cl de capacidad. Recuerda que el hielo ocupa mucho espacio y necesitas que la bebida tenga aire para expresar sus aromas.</p>
+
+      <h2>Maridajes <em>recomendados</em></h2>
+      <p>El gin tonic de San Andrés va especialmente bien con aperitivos mediterráneos: boquerones en vinagre, aceitunas aliñadas, anchoas del Cantábrico o unas buenas patatas bravas. La acidez y la salinidad de estos snacks complementan la frescura cítrica de la copa.</p>
+      <p>Para una ocasión especial, pruébalo con un tartar de atún rojo con vinagreta de naranja. La resonancia entre los cítricos del plato y los de la ginebra es espectacular.</p>
+    </div>
+  </div>
+</article>
+
+<section class="related">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="related-title">También te puede interesar</div>
+    <div class="related-grid">
+      <a class="rel-card" href="blog-botanicos.html">
+        <div class="rel-card-img"><img src="campoDeNaranjas1.jpeg" alt="Botánicos del Mediterráneo" loading="lazy"></div>
+        <div class="rel-card-body">
+          <div class="rel-tag">Destilación</div>
+          <div class="rel-title">Los botánicos del Mediterráneo</div>
+        </div>
+      </a>
+      <a class="rel-card" href="blog-valencia.html">
+        <div class="rel-card-img"><img src="ValenciaCiutatVella.avif" alt="Valencia" loading="lazy"></div>
+        <div class="rel-card-body">
+          <div class="rel-tag">Origen</div>
+          <div class="rel-title">Valencia: el origen de San Andrés</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-mini">
+  <a href="index.html" class="footer-mini-logo">Ginebra San Andrés</a>
+  <span class="footer-mini-copy">© 2025 San Andrés · Valencia, España</span>
+</footer>
+
+</body>
+</html>

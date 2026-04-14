@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ginebra San Andrés — Ginebra artesanal de Valencia, España. Destilada con naranjas y mandarinas de km0. 38.5% Vol · 700ml">
+  <title>Ginebra San Andrés — Valencia, España</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #183056;
+      --primary-c: #30476e;
+      --on-primary: #ffffff;
+      --surface: #fbf5e9;
+      --surface-low: #f6f3ee;
+      --surface-mid: #f0ede8;
+      --surface-highest: #e5e2dd;
+      --on-surface: #1c1c19;
+      --on-surface-v: #46463f;
+      --outline: #c8c5bd;
+      --serif: 'Noto Serif', Georgia, serif;
+      --sans: 'Manrope', system-ui, sans-serif;
+      --shadow: 0px 20px 40px rgba(28,28,25,0.06);
+      --shadow-md: 0px 30px 60px rgba(28,28,25,0.10);
+      --grad: linear-gradient(135deg, #183056, #30476e);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--surface); color: var(--on-surface); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+
+    /* TYPOGRAPHY */
+    .label { font-size: 0.71rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--on-surface-v); }
+    .display { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: var(--on-surface); }
+    .display em { font-style: italic; color: var(--primary); }
+    .headline { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+    .headline em { font-style: italic; color: var(--primary); }
+    .body-text { font-size: 1rem; line-height: 1.78; color: var(--on-surface-v); }
+
+    /* BUTTONS */
+    .btn { display: inline-block; font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; border: none; cursor: pointer; border-radius: 0.25rem; transition: opacity 300ms, transform 300ms; }
+    .btn-primary { background: var(--grad); color: var(--on-primary); padding: 0.9rem 2rem; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-ghost { color: var(--primary); display: inline-flex; align-items: center; gap: 0.4rem; background: none; padding: 0; }
+    .btn-ghost::after { content: '→'; transition: transform 300ms; }
+    .btn-ghost:hover::after { transform: translateX(5px); }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 72px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; background: rgba(252,249,244,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: box-shadow 400ms; }
+    .nav.scrolled { box-shadow: var(--shadow); }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 90px; width: auto; display: block; }
+    .nav-list { list-style: none; display: flex; align-items: center; gap: 2.25rem; }
+    .nav-list a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--on-surface-v); text-decoration: none; transition: color 300ms; }
+    .nav-list a:hover { color: var(--primary); }
+    .nav-cta-link { background: var(--grad); color: var(--on-primary) !important; padding: 0.55rem 1.35rem; border-radius: 0.25rem; }
+    .nav-cta-link:hover { opacity: 0.88; }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--on-surface); transition: all 300ms; }
+
+    /* HERO */
+    .hero { min-height: 100vh; padding-top: 72px; display: grid; grid-template-columns: 55% 45%; background: var(--surface); overflow: hidden; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3.5rem 5rem 8%; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.875rem; }
+    .flag { display: flex; flex-direction: column; width: 26px; height: 18px; border-radius: 2px; overflow: hidden; flex-shrink: 0; opacity: 0.6; }
+    .flag .f1 { background: #c60b1e; flex: 1; }
+    .flag .f2 { background: #ffc400; flex: 1.5; }
+    .flag .f3 { background: #c60b1e; flex: 1; }
+    .hero-headline { margin-bottom: 1.75rem; }
+    .hero-body { max-width: 420px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; align-items: center; gap: 1.75rem; }
+
+    /* HERO VIDEO */
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right-inner { position: sticky; top: 72px; height: calc(100vh - 72px); }
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* STATS BAR */
+    .stats-bar { background: var(--grad); padding: 2.25rem 8%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .stat { text-align: center; color: var(--on-primary); flex: 1; min-width: 80px; }
+    .stat-n { font-family: var(--serif); font-size: 1.85rem; font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; }
+    .stat-l { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.62; margin-top: 0.2rem; }
+    .stat-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.18); flex-shrink: 0; }
+
+    /* SECTIONS */
+    .section { padding: 7rem 8%; }
+    .bg-low  { background: var(--surface-low); }
+    .bg-mid  { background: var(--surface-mid); }
+    .bg-base { background: var(--surface); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-text > * + * { margin-top: 1.5rem; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap::before { content: ''; position: absolute; top: -1.5rem; right: -1.5rem; width: 100%; height: 100%; background: var(--surface-highest); border-radius: 3px; z-index: 0; }
+    .about-img-wrap img { position: relative; z-index: 1; width: 100%; border-radius: 3px; box-shadow: var(--shadow); }
+
+    /* PRODUCT */
+    .archivist-card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); }
+    .archivist-img { position: relative; overflow: hidden; min-height: 520px; }
+    .archivist-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+    .archivist-card:hover .archivist-img img { transform: scale(1.03); }
+    .archivist-content { padding: 4rem 3.5rem; background: var(--surface); display: flex; flex-direction: column; justify-content: center; }
+    .product-title { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; margin: 0.75rem 0 1.5rem; }
+    .product-title em { font-style: italic; color: var(--primary); }
+    .product-specs { display: flex; gap: 2rem; padding: 1.5rem 0; margin-bottom: 0.5rem; }
+    .spec-val { font-family: var(--serif); font-size: 1.2rem; color: var(--primary); line-height: 1.1; }
+    .spec-l { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-surface-v); margin-top: 0.2rem; }
+    .product-price { font-family: var(--serif); font-size: 2.25rem; font-weight: 300; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 2rem; }
+    .product-price small { font-family: var(--sans); font-size: 0.875rem; color: var(--on-surface-v); margin-left: 0.35rem; }
+
+    /* BLOG */
+    .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+    .blog-header-left > * + * { margin-top: 0.75rem; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .blog-card { background: var(--surface); border-radius: 3px; overflow: hidden; box-shadow: var(--shadow); transition: transform 400ms, box-shadow 400ms; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .blog-card-img { height: 210px; overflow: hidden; }
+    .blog-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms; }
+    .blog-card:hover .blog-card-img img { transform: scale(1.04); }
+    .blog-card-body { padding: 1.625rem; }
+    .blog-card-meta { display: flex; justify-content: space-between; margin-bottom: 0.6rem; }
+    .blog-card-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; color: var(--on-surface); margin-bottom: 0.6rem; }
+    .blog-card-excerpt { font-size: 0.875rem; line-height: 1.65; color: var(--on-surface-v); }
+
+    /* CONTACT - floating label form */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 6rem; align-items: start; }
+    .contact-left > * + * { margin-top: 1.5rem; }
+    .contact-detail + .contact-detail { margin-top: 1.75rem; }
+    .contact-detail-val { font-size: 0.9375rem; color: var(--on-surface-v); margin-top: 0.25rem; }
+
+    /* Form card */
+    .form-card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: var(--shadow-md);
+    }
+    .form-card-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--on-surface);
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(200,197,189,0.3);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.75rem; }
+
+    /* Floating label field */
+    .ff { position: relative; padding-top: 1.375rem; margin-bottom: 1.625rem; }
+    .ff-input {
+      width: 100%;
+      background: var(--surface-low);
+      border: 1.5px solid transparent;
+      border-bottom-color: rgba(200,197,189,0.55);
+      border-radius: 6px 6px 0 0;
+      padding: 0.75rem 1rem 0.625rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      outline: none;
+      transition: border-color 300ms, background 300ms;
+      -webkit-appearance: none;
+    }
+    .ff-input::placeholder { color: transparent; }
+    .ff-input:focus { background: rgba(24,48,86,0.04); border-bottom-color: var(--primary); }
+    .ff-input:focus ~ .ff-label,
+    .ff-input:not(:placeholder-shown) ~ .ff-label {
+      transform: translateY(-1.55rem) scale(0.78);
+      color: var(--primary);
+    }
+    textarea.ff-input { resize: vertical; min-height: 120px; }
+    .ff-label {
+      position: absolute;
+      left: 1rem;
+      top: calc(1.375rem + 0.75rem);
+      font-size: 0.9375rem;
+      color: var(--on-surface-v);
+      pointer-events: none;
+      transform-origin: left top;
+      transition: transform 250ms cubic-bezier(0.4,0,0.2,1), color 250ms;
+      white-space: nowrap;
+    }
+    .ff-bar {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--primary);
+      transition: width 300ms cubic-bezier(0.4,0,0.2,1);
+      border-radius: 0 0 2px 2px;
+    }
+    .ff-input:focus ~ .ff-bar { width: 100%; }
+
+    /* FOOTER */
+    .footer-main { background: var(--primary); padding: 4rem 8%; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; color: var(--on-primary); }
+    .footer-logo-txt { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 1rem; }
+    .footer-tagline { font-size: 0.875rem; opacity: 0.6; line-height: 1.7; }
+    .footer-col-title { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.42; margin-bottom: 1.25rem; }
+    .footer-nav { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-nav a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.875rem; transition: color 300ms; }
+    .footer-nav a:hover { color: white; }
+    .footer-bottom { background: rgba(0,0,0,0.18); padding: 1.1rem 8%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.38); }
+    .flag-sm { display: flex; flex-direction: column; width: 22px; height: 15px; border-radius: 2px; overflow: hidden; opacity: 0.42; }
+    .flag-sm .f1 { background: #c60b1e; flex: 1; }
+    .flag-sm .f2 { background: #ffc400; flex: 1.5; }
+    .flag-sm .f3 { background: #c60b1e; flex: 1; }
+
+    /* AGE GATE */
+    .age-gate { position: fixed; inset: 0; z-index: 9999; background: rgba(18,30,50,0.96); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; }
+    .age-card { background: var(--surface); border-radius: 6px; padding: 3rem 3.25rem; max-width: 420px; width: 90%; text-align: center; }
+    .age-brand { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--primary); }
+    .age-flag { display: flex; flex-direction: column; width: 30px; height: 21px; margin: 0.5rem auto 1.75rem; border-radius: 2px; overflow: hidden; }
+    .age-flag .f1 { background: #c60b1e; flex: 1; }
+    .age-flag .f2 { background: #ffc400; flex: 1.5; }
+    .age-flag .f3 { background: #c60b1e; flex: 1; }
+    .age-q { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--on-surface); margin-bottom: 0.75rem; }
+    .age-p { font-size: 0.875rem; color: var(--on-surface-v); line-height: 1.65; margin-bottom: 2rem; }
+    .age-actions { display: flex; gap: 0.875rem; justify-content: center; }
+    .age-no { background: none; border: 1.5px solid rgba(200,197,189,0.45); color: var(--on-surface-v); padding: 0.8rem 1.75rem; border-radius: 0.25rem; font-family: var(--sans); font-size: 0.875rem; cursor: pointer; transition: border-color 300ms; }
+    .age-no:hover { border-color: var(--outline); }
+
+    /* REVEAL ANIMATIONS */
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity 500ms ease, transform 500ms ease; }
+    .rv.d1 { transition-delay: 80ms; }
+    .rv.d2 { transition-delay: 160ms; }
+    .rv.d3 { transition-delay: 240ms; }
+    .rv.d4 { transition-delay: 320ms; }
+    .rv.in { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 4rem 6% 2rem; order: 1; }
+      .hero-right { order: 2; height: 55vw; max-height: 420px; }
+      .hero-right-inner { position: relative; top: 0; height: 100%; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap { order: -1; }
+      .archivist-card { grid-template-columns: 1fr; }
+      .archivist-img { min-height: 280px; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-list { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: rgba(252,249,244,0.97); backdrop-filter: blur(20px); padding: 1.5rem 6%; gap: 1rem; box-shadow: var(--shadow); }
+      .nav-list.open { display: flex; }
+      .nav-burger { display: flex; }
+      .stats-bar { justify-content: center; }
+      .stat-sep { display: none; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .section { padding: 5rem 6%; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-card { padding: 1.75rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+  <div class="age-card">
+    <div class="age-brand">San Andrés</div>
+    <div class="age-flag"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
+    <div class="age-q">¿Tienes 18 años o más?</div>
+    <p class="age-p">El consumo de alcohol está reservado para adultos. Confirma tu edad para acceder al contenido.</p>
+    <div class="age-actions">
+      <button class="age-no" onclick="document.documentElement.innerHTML='<body style=background:#fbf5e9;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#46463f>Acceso no permitido para menores de edad.</body>'">No tengo 18</button>
+      <button class="btn btn-primary" onclick="document.getElementById('ageGate').style.display='none'">Sí, tengo más de 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#inicio" class="nav-logo"><img src="San_andres_logo_azul_sin_fondo.webp" alt="Ginebra San Andrés"></a>
+  <ul class="nav-list" id="navList">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#quienes-somos">Quiénes somos</a></li>
+    <li><a href="#nuestra-ginebra">Nuestra Ginebra</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contactanos" class="nav-cta-link">Contáctanos</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow rv">
+      <span class="label">Valencia, España · 38.5% Vol · 700ml</span>
+      <div class="flag" aria-label="Bandera de España"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
+    </div>
+    <div class="hero-headline rv d1">
+      <h1 class="display">Una ginebra<br>de <em>buenos<br>españoles</em></h1>
+    </div>
+    <p class="body-text hero-body rv d2">Destilada en el corazón del Mediterráneo, con naranjas y mandarinas ecológicas de kilómetro cero. Botánicos mediterráneos para un carácter cítrico único, honesto y artesanal.</p>
+    <div class="hero-actions rv d3">
+      <a href="#nuestra-ginebra" class="btn btn-primary">Descubrir la ginebra</a>
+      <a href="#quienes-somos" class="btn btn-ghost">Nuestra historia</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <video class="hero-video" autoplay loop muted playsinline preload="auto">
+        <source src="Gin_Tonic_Loop_A_hand_holds_a_bottle_of_SAN_ANDRÉS_gin_and_GO8pecvy.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">38.5°</div><div class="stat-l">Graduación</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-n">700ml</div><div class="stat-l">Volumen</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-n">KM·0</div><div class="stat-l">Botánicos</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-n">Valencia</div><div class="stat-l">Origen</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-n">Artesanal</div><div class="stat-l">Producción</div></div>
+</div>
+
+<!-- QUIÉNES SOMOS -->
+<section id="quienes-somos" class="section bg-low">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="label rv">Nuestra historia</p>
+      <h2 class="headline rv d1">El alma del<br><em>Mediterráneo</em><br>en cada sorbo</h2>
+      <p class="body-text rv d2">San Andrés nació de una pasión genuina por Valencia y sus sabores. Somos un equipo de buenos españoles que decidió crear una ginebra que representara fielmente el carácter de nuestra tierra: cítrica, fresca, honesta y con personalidad.</p>
+      <p class="body-text rv d3">Cada botella se elabora con naranjas y mandarinas ecológicas cultivadas a kilómetro cero, junto a botánicos mediterráneos cuidadosamente seleccionados. La etiqueta se aplica a mano. La bandera española que distingue cada botella se añade a mano.</p>
+      <p class="body-text rv d4">No hacemos ginebra en masa. Hacemos <em style="font-style:italic">nuestra</em> ginebra. Para nosotros, para vosotros, para compartir en buena compañía.</p>
+    </div>
+    <div class="about-img-wrap rv d1">
+      <img src="CamareroSirviendoBotella.webp" alt="Camarero sirviendo Ginebra San Andrés" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- NUESTRA GINEBRA -->
+<section id="nuestra-ginebra" class="section bg-base">
+  <div style="margin-bottom:3.5rem">
+    <p class="label rv">Nuestra ginebra</p>
+    <h2 class="headline rv d1" style="margin-top:.75rem">Artesanía líquida del<br><em>Levante español</em></h2>
+  </div>
+  <div class="archivist-card rv d1">
+    <div class="archivist-img">
+      <img src="muchasBotellas.webp" alt="Ginebra San Andrés — Colección" loading="lazy">
+    </div>
+    <div class="archivist-content">
+      <p class="label">Ginebra Premium · Valencia, España</p>
+      <h3 class="product-title">San Andrés<br><em>Ginebra</em></h3>
+      <p class="body-text" style="margin-bottom:1.25rem">Una ginebra de perfil cítrico y carácter mediterráneo. Las naranjas y mandarinas ecológicas de la huerta valenciana son el alma de esta destilación artesanal, combinadas con una selección precisa de botánicos que evocan el Mediterráneo en cada copa.</p>
+      <div class="product-specs">
+        <div><div class="spec-val">38.5%</div><div class="spec-l">Vol. Alc.</div></div>
+        <div><div class="spec-val">700ml</div><div class="spec-l">Contenido</div></div>
+        <div><div class="spec-val">KM·0</div><div class="spec-l">Botánicos</div></div>
+      </div>
+      <div class="product-price">€24,95 <small>IVA incluido</small></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+        <a href="https://ginebrasanandres.com/products/ginebra-san-andres?variant=57147468906870" target="_blank" rel="noopener" class="btn btn-primary">Comprar ahora</a>
+        <a href="https://ginebrasanandres.com/products/ginebra-san-andres?variant=57147468906870" target="_blank" rel="noopener" class="btn btn-ghost">Ver todos los productos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="section bg-low">
+  <div class="blog-header">
+    <div class="blog-header-left">
+      <p class="label rv">Historias &amp; Recetas</p>
+      <h2 class="headline rv d1">Blogs</h2>
+    </div>
+    <a href="https://ginebrasanandres.com/blogs/blog" target="_blank" rel="noopener" class="btn btn-ghost rv d1">Ver todos los artículos</a>
+  </div>
+  <div class="blog-grid">
+    <a class="blog-card rv" href="blog-botanicos.html" target="_blank">
+      <div class="blog-card-img"><img src="campoDeNaranjas1.jpeg" alt="Los botánicos del Mediterráneo" loading="lazy"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta"><span class="label">Destilación</span><span class="label" style="opacity:.45">Abr 2025</span></div>
+        <div class="blog-card-title">Los botánicos del Mediterráneo</div>
+        <p class="blog-card-excerpt">Descubre cómo las naranjas y mandarinas ecológicas de Valencia dan forma al perfil aromático único de San Andrés.</p>
+      </div>
+    </a>
+    <a class="blog-card rv d1" href="blog-gintonic.html" target="_blank">
+      <div class="blog-card-img"><img src="gintonicCopa.jpg" alt="El gin tonic perfecto" loading="lazy"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta"><span class="label">Cócteles</span><span class="label" style="opacity:.45">Mar 2025</span></div>
+        <div class="blog-card-title">Cómo preparar el gin tonic perfecto</div>
+        <p class="blog-card-excerpt">Técnica, temperatura, hielo y guarnición: los secretos para que San Andrés brille en cada copa.</p>
+      </div>
+    </a>
+    <a class="blog-card rv d2" href="blog-valencia.html" target="_blank">
+      <div class="blog-card-img"><img src="ValenciaCiutatVella.avif" alt="Valencia: el origen" loading="lazy"></div>
+      <div class="blog-card-body">
+        <div class="blog-card-meta"><span class="label">Origen</span><span class="label" style="opacity:.45">Feb 2025</span></div>
+        <div class="blog-card-title">Valencia: el origen de San Andrés</div>
+        <p class="blog-card-excerpt">El Mediterráneo, la huerta valenciana y la pasión artesana se unen para dar vida a una ginebra con identidad propia.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contactanos" class="section bg-mid">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p class="label rv">Contáctanos</p>
+      <h2 class="headline rv d1">Hablemos<br>de <em>ginebra</em></h2>
+      <p class="body-text rv d2">¿Tienes dudas sobre nuestros productos, quieres hacer un pedido especial o simplemente quieres saludar? Escríbenos.</p>
+      <div style="margin-top:2.5rem">
+        <div class="contact-detail rv d2"><p class="label">Origen</p><p class="contact-detail-val">Valencia, España</p></div>
+        <div class="contact-detail rv d3"><p class="label">Email</p><p class="contact-detail-val">hola@ginebrasanandres.com</p></div>
+        <div class="contact-detail rv d4"><p class="label">Redes sociales</p><a href="https://ginebrasanandres.com" target="_blank" class="btn btn-ghost" style="margin-top:.5rem">Instagram</a></div>
+      </div>
+    </div>
+
+    <div class="rv d1">
+      <form class="form-card" id="contactForm">
+        <div class="form-card-title">Envíanos un mensaje</div>
+
+        <div class="form-row">
+          <div class="ff">
+            <input type="text" id="fname" class="ff-input" placeholder=" " name="name" required>
+            <label class="ff-label" for="fname">Nombre completo</label>
+            <div class="ff-bar"></div>
+          </div>
+          <div class="ff">
+            <input type="email" id="femail" class="ff-input" placeholder=" " name="email" required>
+            <label class="ff-label" for="femail">Correo electrónico</label>
+            <div class="ff-bar"></div>
+          </div>
+        </div>
+
+        <div class="ff">
+          <input type="text" id="fsubject" class="ff-input" placeholder=" " name="subject">
+          <label class="ff-label" for="fsubject">Asunto</label>
+          <div class="ff-bar"></div>
+        </div>
+
+        <div class="ff">
+          <textarea id="fmsg" class="ff-input" placeholder=" " name="message" required></textarea>
+          <label class="ff-label" for="fmsg">Tu mensaje</label>
+          <div class="ff-bar"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center;text-align:center;padding:1rem">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo-txt">Ginebra San Andrés</div>
+      <p class="footer-tagline">Una ginebra de buenos españoles,<br>para mejores españoles.<br><br>Destilada con amor en Valencia, España.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <ul class="footer-nav">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#quienes-somos">Quiénes somos</a></li>
+        <li><a href="#nuestra-ginebra">Nuestra Ginebra</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contactanos">Contáctanos</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-nav">
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Consumo responsable</a></li>
+        <li><a href="#">Aviso legal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="background:var(--primary)">
+    <span class="footer-copy">© 2025 Ginebra San Andrés. Prohibida la venta a menores de 18 años.</span>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <div class="flag-sm"><div class="f1"></div><div class="f2"></div><div class="f3"></div></div>
+      <span class="footer-copy">Hecho en España con orgullo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+  // Mobile burger
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // Smooth scroll with nav offset
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+    });
+  });
+
+
+
+  // ── Intersection observer for reveal animations
+  const rvEls = document.querySelectorAll('.rv');
+  const rvObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  rvEls.forEach(el => rvObs.observe(el));
+
+  // ── Contact form submit
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '¡Mensaje enviado!';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Enviar mensaje';
+      btn.style.opacity = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  });
+</script>
+</body>
+</html>
